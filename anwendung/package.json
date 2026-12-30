@@ -1,0 +1,93 @@
+{
+  "name": "labdraw",
+  "productName": "LabDraw",
+  "version": "0.11.6",
+  "private": true,
+  "description": "Editor für Zeichnungen von Laborapparaturen",
+  "author": {
+    "name": "Siedestein",
+    "email": "siedestein@localhost"
+  },
+  "homepage": "https://localhost/labdraw",
+  "main": "src/main.js",
+  "scripts": {
+    "uebernehmen": "node scripts/vorbereiten.mjs",
+    "start": "electron .",
+    "test": "node test/app.test.mjs",
+    "bauen": "node scripts/bauen.mjs"
+  },
+  "devDependencies": {
+    "@electron/fuses": "2.1.3",
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0",
+    "playwright-core": "^1.66.1",
+    "plist": "^6.0.2"
+  },
+  "build": {
+    "appId": "org.labdraw.app",
+    "productName": "LabDraw",
+    "copyright": "© 2026 Siedestein · MIT-Lizenz",
+    "files": [
+      "src/**",
+      "app/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "electronLanguages": [
+      "de",
+      "en",
+      "en-US"
+    ],
+    "publish": null,
+    "npmRebuild": false,
+    "afterPack": "scripts/nach-dem-packen.cjs",
+    "fileAssociations": [
+      {
+        "ext": "labdraw",
+        "name": "LabDraw-Zeichnung",
+        "description": "LabDraw-Zeichnung",
+        "mimeType": "application/x-labdraw",
+        "role": "Editor",
+        "icon": "build/icon"
+      }
+    ],
+    "mac": {
+      "target": "dir",
+      "icon": "build/icon.icns",
+      "category": "public.app-category.education",
+      "darkModeSupport": true,
+      "identity": null
+    },
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "icon": "build/icon.png",
+      "signExecutable": false
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Education",
+      "executableName": "labdraw",
+      "artifactName": "LabDraw-${version}-Linux.${ext}",
+      "synopsis": "Laborapparaturen zeichnen",
+      "maintainer": "Siedestein <siedestein@localhost>",
+      "syncDesktopName": true
+    },
+    "extraResources": [
+      {
+        "from": "recht",
+        "to": "recht"
+      }
+    ]
+  },
+  "desktopName": "labdraw.desktop",
+  "license": "MIT"
+}

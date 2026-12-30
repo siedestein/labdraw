@@ -1,0 +1,34 @@
+# Update Notes
+
+## Beta 0.11.6
+
+- Das Startfenster zeigt die neue Destillation.
+
+## Beta 0.11.5
+
+- Neues Gerät: Korkring für Rundkolben von 50 mL bis 2 L.
+- Den Heizpilz gibt es jetzt auch mit Rührer, die Hebebühne auch mit 160 mm Höhe.
+- Die Vorlagen Destillation, Soxhlet und Clevenger enthalten einen Rührfisch. In der Destillation steht der Heizpilz auf einer Hebebühne und der Auffangkolben auf einem Korkring.
+
+## Beta 0.11.4
+
+- Beim Export für Zeitschrift und Abschlussarbeit rücken überlappende Beschriftungen automatisch auseinander. Deine Zeichnung bleibt dabei unverändert.
+
+## Beta 0.11.3
+
+- Eingaben im Schriftfeld gehen nicht mehr verloren.
+- Ein Doppelklick beschriftet Geräte und entfernt Knicke in Schläuchen wieder zuverlässig.
+- Lange Beschriftungen werden in PDF und EPS nicht mehr am Rand abgeschnitten.
+- Der Auswahlrahmen erfasst auch Formen, Pfeile und Bilder.
+- Sicherheit: Manipulierte .labdraw-Dateien können beim Öffnen keinen fremden Code mehr ausführen.
+
+## Beta 0.11.2
+
+- LabDraw steht unter der MIT-Lizenz, alle Lizenztexte findest du unter „Über LabDraw“.
+- Der Sicherheitshinweis bei „Aufbau prüfen“ ist klarer.
+
+## Beta 0.11.0 und 0.11.1
+
+- Die Einführung gibt es jetzt kurz und ausführlich.
+- „Funktion suchen“ unter dem Fragezeichen erklärt fast jede Funktion.
+- Windows und Linux zeigen Tastenkürzel mit Strg und Umschalt.
