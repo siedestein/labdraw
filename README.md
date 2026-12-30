@@ -10,8 +10,8 @@ Kostenloses Programm zum maßstabsgetreuen Zeichnen von Laboraufbauten, für mac
 
 ## Was LabDraw kann
 
-- 114 Geräte in echten Größen, die an Schliffen, Klemmen und Heizplatten von selbst einrasten
-- 13 fertige Vorlagen, zum Beispiel Destillation, Rückfluss, Soxhlet und Schlenk-Technik
+- 115 Geräte in echten Größen, die an Schliffen, Klemmen und Heizplatten von selbst einrasten
+- 18 fertige Vorlagen, zum Beispiel Destillation, Rückfluss, Säulenchromatographie und Schlenk-Technik
 - „Aufbau prüfen“ weist auf typische Fehler hin, ersetzt aber keine Sicherheitsbeurteilung
 - Export als PDF, SVG, EPS, TIFF, PNG und JPEG, passend für Zeitschrift, Abschlussarbeit oder Präsentation
 - Deutsch und Englisch, läuft ohne Internet und ohne Anmeldung
@@ -28,7 +28,7 @@ Kostenloses Programm zum maßstabsgetreuen Zeichnen von Laboraufbauten, für mac
 
 LabDraw ist nicht signiert, deshalb warnen macOS und Windows beim ersten Start. Die [Anleitung](https://siedestein.github.io/labdraw/#installieren) zeigt, wo du klicken musst.
 
-LabDraw ist eine Beta. Auf echten Mac- und Windows-Rechnern ist die Anwendung noch nicht getestet.
+LabDraw ist eine Beta. Unter Linux ist sie automatisch geprüft, auf einem Mac mit Intel-Prozessor ausprobiert. Auf Windows und auf Macs mit Apple-Chip ist sie noch nicht getestet.
 
 Quellcode und Bauanleitung liegen im Ordner [anwendung](anwendung).
 

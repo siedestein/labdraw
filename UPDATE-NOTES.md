@@ -1,5 +1,19 @@
 # Update Notes
 
+## Beta 0.12.1
+
+- Sicherheit: Eigene Baugruppen, Zwischenablage und Versionsverlauf werden beim Laden so streng geprüft wie fremde Dateien.
+- Sicherheit: LabDraw sperrt eingeschleusten Code und Zugriffe auf das Internet zusätzlich.
+- Ein beschädigter Speicher blockiert deine Baugruppen nicht mehr.
+
+## Beta 0.12.0
+
+- Fünf neue Vorlagen: fraktionierte Destillation, Vakuumdestillation, Reaktion mit Tropftrichter unter Schutzgas, Extraktion und Säulenchromatographie. Alle anderen sind überarbeitet.
+- Klemmen rasten an Glas und Stativ ein und wandern beim Verschieben mit.
+- Schläuche bewegen sich mit den Geräten und lassen sich dahinter legen.
+- Geräte und Vorlagen fügst du per Doppelklick oder durch Ziehen ein.
+- Neue obere Leiste, einstellbare Schriftgröße, neue Schliffkappe und überarbeitete Stopfen.
+
 ## Beta 0.11.6
 
 - Das Startfenster zeigt die neue Destillation.

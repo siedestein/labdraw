@@ -1,7 +1,7 @@
 {
   "name": "labdraw",
   "productName": "LabDraw",
-  "version": "0.11.6",
+  "version": "0.12.1",
   "private": true,
   "description": "Editor für Zeichnungen von Laborapparaturen",
   "author": {
@@ -86,7 +86,10 @@
         "from": "recht",
         "to": "recht"
       }
-    ]
+    ],
+    "appImage": {
+      "executableArgs": []
+    }
   },
   "desktopName": "labdraw.desktop",
   "license": "MIT"

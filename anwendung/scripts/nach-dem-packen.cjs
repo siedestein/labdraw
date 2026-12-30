@@ -18,6 +18,7 @@ exports.default = async ({ appOutDir, electronPlatformName: p, packager }) => {
     [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
     // Der automatische Test braucht --inspect, daher für Testbauten offen lassen
     [FuseV1Options.EnableNodeCliInspectArguments]: process.env.LABDRAW_TESTBAU === '1',
-    [FuseV1Options.OnlyLoadAppFromAsar]: true
+    [FuseV1Options.OnlyLoadAppFromAsar]: true,
+    [FuseV1Options.GrantFileProtocolExtraPrivileges]: false
   });
 };
