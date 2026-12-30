@@ -24,8 +24,7 @@ Gebaut wird unter Linux. Nötig sind `makensis` (Paket `nsis`) und für macOS:
 - `scripts/dmg.py`: Installationsfenster für macOS, Hintergrund in `build/dmg-hintergrund.*`
 - `recht/`: Lizenzen, liegen jedem Paket bei
 
-## Vor der Veröffentlichung
+## Updates
 
-- In `package.json` die Platzhalter `homepage` und `siedestein@localhost` ersetzen.
-- Updates: `electron-updater` mit GitHub Releases passt zu dieser Technik. Auf dem Mac verlangt
-  es eine Apple-Signatur, ohne sie bleibt dort ein Hinweis mit Link zum Download.
+`electron-updater` mit GitHub Releases passt zu dieser Technik. Auf dem Mac verlangt es eine
+Apple-Signatur, ohne sie bleibt dort ein Hinweis mit Link zum Download.

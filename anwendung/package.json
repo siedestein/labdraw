@@ -6,9 +6,9 @@
   "description": "Editor für Zeichnungen von Laborapparaturen",
   "author": {
     "name": "Siedestein",
-    "email": "siedestein@localhost"
+    "email": "347463475+siedestein@users.noreply.github.com"
   },
-  "homepage": "https://localhost/labdraw",
+  "homepage": "https://siedestein.github.io/labdraw/",
   "main": "src/main.js",
   "scripts": {
     "uebernehmen": "node scripts/vorbereiten.mjs",
@@ -78,7 +78,7 @@
       "executableName": "labdraw",
       "artifactName": "LabDraw-${version}-Linux.${ext}",
       "synopsis": "Laborapparaturen zeichnen",
-      "maintainer": "Siedestein <siedestein@localhost>",
+      "maintainer": "Siedestein <347463475+siedestein@users.noreply.github.com>",
       "syncDesktopName": true
     },
     "extraResources": [
