@@ -19,6 +19,9 @@ Gebaut wird unter Linux. Nötig sind `makensis` (Paket `nsis`) und für macOS:
 
 - `src/main.js`: Fenster, Menü, Dateidialoge, Doppelklick auf `.labdraw`, Nachfrage beim Schließen
 - `src/preload.js`: ersetzt `showSaveFilePicker`/`showOpenFilePicker` durch native Dialoge
+- Eigene Komponenten: `src/main.js` liest und schreibt den Ordner `LabDraw-Komponenten` im Benutzerverzeichnis (eine Datei je Komponente),
+  `src/preload.js` stellt ihn als `window.labdrawKomp` bereit. Der Ordner liegt außerhalb der App und übersteht Updates. Er entsteht erst beim
+  ersten Speichern oder Öffnen. Für Tests lässt er sich mit `LABDRAW_KOMPONENTEN` verlegen
 - `scripts/`: Übernehmen, Bauen, Härtung der Laufzeit
 - `build/installer.nsi`: Installer für Windows, ohne Administratorrechte
 - `scripts/dmg.py`: Installationsfenster für macOS, Hintergrund in `build/dmg-hintergrund.*`

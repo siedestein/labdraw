@@ -1,5 +1,21 @@
 # Update Notes
 
+## Beta 0.13.0
+
+- Eigene Komponenten: Fehlende Geräte lässt du von einer KI erstellen, oder du passt eingebaute an. Mit Vorschau, Größen und Anschlüssen. In der Anwendung liegen sie in einem eigenen Ordner.
+- Boden als Hilfslinie, auf der Geräte einrasten. Laborboys sind stufenlos verstellbar, auf Wunsch bis zum Boden oder mit gemeinsamer Unterkante.
+- Eintauchtiefen stufenlos einstellbar, mit „An Kolben anpassen“.
+- Ein Befehl versieht alle Schliffe mit Klemmen, ein zweiter entfernt alle Klemmen.
+- Vier Befehle für die Ebenen: ganz nach vorn, eins nach vorn, eins nach hinten, ganz nach hinten.
+- Rührfisch in drei Formen und Farben, Trockenrohr auf Wunsch mit offenem Ende.
+- Kategorien neu geordnet: 12 statt 16.
+- Die Nummerierung läuft Aufbau für Aufbau, die Geräteliste ist danach gegliedert.
+- Schrift auf Geräten bleibt gespiegelt und gedreht lesbar.
+- Farben der Füllung heißen so, wie sie aussehen. „farblos“ ist neu.
+- Klare Symbole zum Ausrichten, Etiketten nur noch dort, wo sie sinnvoll sind.
+- Klemmen liegen beim Einfügen vorn, und Gerätenamen brechen sauber um.
+- Tastenkürzel wirken auch direkt nach dem Ziehen eines Schiebereglers.
+
 ## Beta 0.12.1
 
 - Sicherheit: Eigene Baugruppen, Zwischenablage und Versionsverlauf werden beim Laden so streng geprüft wie fremde Dateien.

@@ -13,7 +13,7 @@ const fail = m => { console.error('FEHLER: ' + m); process.exit(1); };
 const v = html.match(/\bAPPV\s*=\s*'(\d+\.\d+\.\d+)'/);
 if (!v) fail('Versionsnummer APPV nicht gefunden.');
 // Diese Namen benutzt die App-Hülle. Fehlt einer, muss src/preload.js angepasst werden.
-for (const n of ['loadText', 'saveDoc', 'openFile', 'newDoc', 'openDlg', 'endTour', 'expClose', 'uiConfirm', 'isDirty', 'tourI', 'pubKeep'])
+for (const n of ['loadText', 'saveDoc', 'openFile', 'newDoc', 'openDlg', 'endTour', 'expClose', 'uiConfirm', 'isDirty', 'tourI', 'pubKeep', 'kImport', 'isKomp', 'kParse', 'kOpen'])
   if (!new RegExp(`(function|const|let|,)\\s*${n}\\b\\s*[=(]`).test(html)) fail(`„${n}“ fehlt in ${src}.`);
 
 mkdirSync(join(root, 'app'), { recursive: true });

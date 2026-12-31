@@ -6,7 +6,11 @@ const api = {
   pickSave: o => ipcRenderer.invoke('pick-save', o),
   pickOpen: o => ipcRenderer.invoke('pick-open', o),
   read: t => ipcRenderer.invoke('read', t),
-  write: (t, buf) => ipcRenderer.invoke('write', t, buf)
+  write: (t, buf) => ipcRenderer.invoke('write', t, buf),
+  kList: () => ipcRenderer.invoke('komp-list'),
+  kWrite: (f, n, t) => ipcRenderer.invoke('komp-write', f, n, t),
+  kRemove: f => ipcRenderer.invoke('komp-remove', f),
+  kDir: () => ipcRenderer.invoke('komp-dir')
 };
 
 contextBridge.executeInMainWorld({
@@ -38,7 +42,9 @@ contextBridge.executeInMainWorld({
       const f = await api.pickOpen({ filters: filters(o) });
       return f ? [handle(f)] : abort();
     };
-    /* global tourI, endTour, pubKeep, expClose, isDirty, uiConfirm, loadText, saveDoc, newDoc, openFile, openDlg */
+    // Ordner für eigene Komponenten. Ist das Objekt da, nutzt LabDraw ihn statt des Browser-Speichers.
+    Object.defineProperty(window, 'labdrawKomp', { value: Object.freeze({ list: () => api.kList(), write: (f, n, t) => api.kWrite(f, n, t), remove: f => api.kRemove(f), openDir: () => api.kDir() }) });
+    /* global kImport, isKomp, kParse, kOpen, tourI, endTour, pubKeep, expClose, isDirty, uiConfirm, loadText, saveDoc, newDoc, openFile, openDlg */
     const tidy = () => {               // Tour und offene Dialoge verlassen
       if (tourI >= 0) endTour();
       document.querySelectorAll('dialog[open]').forEach(d => { if (d.id !== 'splash') d.close(); });
@@ -47,9 +53,10 @@ contextBridge.executeInMainWorld({
     const shell = {
       async open(f) {
         tidy();
+        const h = handle(f), text = await (await h.getFile()).text();
+        try { if (isKomp(kParse(text))) { kImport(text); return true; } } catch { /* Zeichnung oder ungültig: loadText meldet es */ }
         if (isDirty() && !await uiConfirm('Die Zeichnung hat ungespeicherte Änderungen. Trotzdem eine andere Datei öffnen? Der aktuelle Stand bleibt im Versionsverlauf.', 'Öffnen')) return false;
-        const h = handle(f), file = await h.getFile();
-        loadText(await file.text(), f.name, /\.labdraw$/i.test(f.name) ? h : null);
+        loadText(text, f.name, /\.labdraw$/i.test(f.name) ? h : null);
         return true;
       },
       dirty() { if (tourI >= 0) endTour(); if (pubKeep) tidy(); return !!isDirty(); },
@@ -59,7 +66,7 @@ contextBridge.executeInMainWorld({
         const s = document.getElementById('splash');
         if ([...document.querySelectorAll('dialog[open]')].some(d => d !== s)) return;
         if (s && s.open) { if (cmd !== 'open' && cmd !== 'new') return; if (cmd === 'new') { s.close(); s.remove(); return; } }
-        ({ new: newDoc, open: openFile, save: () => saveDoc(), saveAs: () => saveDoc(true), export: () => openDlg('export') })[cmd]();
+        ({ new: newDoc, open: openFile, save: () => saveDoc(), saveAs: () => saveDoc(true), export: () => openDlg('export'), komp: () => kOpen() })[cmd]();
       }
     };
     Object.defineProperty(window, '__labdrawApp', { value: Object.freeze(shell) });

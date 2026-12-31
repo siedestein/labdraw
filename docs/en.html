@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download LabDraw</title>
+<meta name="claude:search" content="Download page for LabDraw, a free drawing program for lab setups. With downloads for macOS, Windows and Linux, an illustrated installation guide, examples, update notes, privacy policy and legal notice.">
+<meta name="description" content="LabDraw is a free program for drawing lab setups. For macOS, Windows and Linux, with step-by-step instructions.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="bilder/symbol.png">
+<link rel="alternate" hreflang="de" href="https://siedestein.github.io/labdraw/?de">
+<link rel="alternate" hreflang="en" href="https://siedestein.github.io/labdraw/en.html">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<header class="kopf"><div class="innen">
+  <nav aria-label="Main menu">
+    <a class="marke" href="#start"><img src="bilder/symbol.png" alt="" width="256" height="256"><img src="bilder/schriftzug.svg" alt="LabDraw"></a>
+    <a href="#download">Download</a><a href="#installieren">Install</a><a href="#funktionen">Features</a><a href="#neu">Update notes</a><a href="#fragen">Questions</a>
+    <span class="sprache" role="group" aria-label="Language"><a href="index.html?de" lang="de" hreflang="de">Deutsch</a><b aria-current="true">English</b></span>
+  </nav>
+  <div class="held" id="start">
+    <div class="text">
+      <h1>Draw your lab setup to scale</h1>
+      <p>LabDraw puts flasks, condensers and stands together for you. For lab reports, theses and talks, free and without an account.</p>
+      <div class="los">
+        <a class="knopf" id="haupt" data-windows="Download for Windows" href="#download"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11M5 9l5 5 5-5M3 18h14"/></svg><span>Download LabDraw</span></a>
+        <a href="#installieren">How to install it</a>
+      </div>
+      <p class="klein">Beta 0.12.1 for macOS, Windows and Linux</p>
+    </div>
+    <div class="bild"><img src="bilder/destillation.svg" alt="Distillation drawn with LabDraw: stand, flask in a heating mantle, thermometer, condenser and receiving flask on a cork ring"></div>
+  </div>
+</div></header>
+
+<main>
+<section class="band laden" id="download"><div class="innen">
+  <h2>Choose your computer</h2>
+  <p class="vor">One click starts the download. The files are about 100 to 130 MB.</p>
+  <p class="meldung" id="handy" hidden>LabDraw runs on computers, not on phones or tablets. It is best to open this page on your computer.</p>
+  <p class="meldung" id="vorschau" role="status" hidden>This is a preview. The downloads will work once LabDraw is published.</p>
+  <div class="systeme">
+    <div class="sys" data-os="mac">
+      <h3>Mac <span>Your system</span></h3>
+      <a class="knopf" href="https://github.com/siedestein/labdraw/releases/latest/download/LabDraw-macOS-AppleSilicon.dmg">Mac with Apple chip</a>
+      <a class="knopf" href="https://github.com/siedestein/labdraw/releases/latest/download/LabDraw-macOS-Intel.dmg">Mac with Intel processor</a>
+      <p>Which one is it? Click the Apple logo at the top left, then “About This Mac”. If it says “Chip: Apple M…”, take the first button. If it says “Processor: Intel”, take the second.</p>
+      <p>macOS 13 (Ventura) or later</p>
+    </div>
+    <div class="sys" data-os="windows">
+      <h3>Windows <span>Your system</span></h3>
+      <a class="knopf" href="https://github.com/siedestein/labdraw/releases/latest/download/LabDraw-Windows-Setup.exe">For Windows</a>
+      <p>You don’t need administrator rights.</p>
+      <p>Windows 10 or later, 64-bit</p>
+    </div>
+    <div class="sys" data-os="linux">
+      <h3>Linux <span>Your system</span></h3>
+      <a class="knopf" href="https://github.com/siedestein/labdraw/releases/latest/download/LabDraw-Linux.deb">Ubuntu, Debian, Mint (.deb)</a>
+      <a class="knopf" href="https://github.com/siedestein/labdraw/releases/latest/download/LabDraw-Linux.AppImage">Other (AppImage)</a>
+      <p>For 64-bit computers with an Intel or AMD processor</p>
+    </div>
+  </div>
+  <p class="hinweis"><strong>LabDraw is still a beta.</strong> The app has been checked automatically on Linux and tried out on a Mac with an Intel processor. It has not been tested on Windows or on Macs with an Apple chip yet. If something doesn’t work, <a href="https://github.com/siedestein/labdraw/issues">please report it</a>.</p>
+</div></section>
+
+<section class="band" id="installieren"><div class="innen">
+  <h2>Installed in three steps</h2>
+  <p class="vor">Your computer will show a warning the first time. That is normal for LabDraw, and the pictures show you where to click.</p>
+  <div class="wahl" role="tablist" aria-label="Operating system" hidden>
+    <button role="tab" id="t-mac" aria-controls="p-mac" data-os="mac">Mac</button><button role="tab" id="t-windows" aria-controls="p-windows" data-os="windows">Windows</button><button role="tab" id="t-linux" aria-controls="p-linux" data-os="linux">Linux</button>
+  </div>
+
+  <div class="anleitung" role="tabpanel" id="p-mac" aria-labelledby="t-mac" data-os="mac"><h3>Mac</h3><ol class="schritte">
+    <li><img src="bilder/en/mac-1-programme.png" width="1440" height="900" alt="Re-created window: the LabDraw icon on the left, an arrow pointing right to the Applications folder"><h4>Drag to “Applications”</h4><p>Open the downloaded file in your “Downloads” folder. In the new window, drag the LabDraw icon onto “Applications”. The hint in this window is in German.</p></li>
+    <li><img src="bilder/en/mac-2-warnung.png" width="1440" height="900" alt="Re-created macOS warning, the Done button is outlined in red"><h4>Open it once, click “Done”</h4><p>Open LabDraw in the “Applications” folder. Your Mac shows a warning. Click “Done”, not “Move to Trash”.</p></li>
+    <li><img src="bilder/en/mac-3-erlauben.png" width="1440" height="900" alt="Re-created System Settings, Privacy and Security section, the Open Anyway button is outlined in red"><h4>“Open Anyway”</h4><p>Open System Settings and go to “Privacy &amp; Security”. Scroll down, click “Open Anyway” and confirm, with your Mac password if asked.</p><p>From now on LabDraw starts normally.</p></li>
+  </ol></div>
+
+  <div class="anleitung" role="tabpanel" id="p-windows" aria-labelledby="t-windows" data-os="windows"><h3>Windows</h3><ol class="schritte">
+    <li><img src="bilder/en/windows-1-info.png" width="1440" height="900" alt="Re-created Windows warning, the More info link is outlined in red"><h4>“More info”</h4><p>Open the downloaded file in your “Downloads” folder. If a blue window appears, click “More info”.</p><p>If your browser already holds the file back, choose “Keep” there.</p></li>
+    <li><img src="bilder/en/windows-2-ausfuehren.png" width="1440" height="900" alt="Re-created Windows warning, the Run anyway button is outlined in red"><h4>“Run anyway”</h4><p>Now there is a new button at the bottom. Click “Run anyway”.</p></li>
+    <li><img src="bilder/en/start.png" width="1920" height="1200" alt="LabDraw start window with the buttons New drawing and Take the tour"><h4>Install and start</h4><p>Click “Install” and, at the end, “Finish”. You will then find LabDraw in the Start menu.</p></li>
+  </ol></div>
+
+  <div class="anleitung" role="tabpanel" id="p-linux" aria-labelledby="t-linux" data-os="linux"><h3>Linux</h3><ol class="schritte">
+    <li><h4>Ubuntu, Debian, Mint</h4><p>Double-click the .deb file and click “Install”. Or in a terminal:</p><p><code>sudo apt install ./LabDraw-Linux.deb</code></p></li>
+    <li><h4>Other systems</h4><p>Make the AppImage file executable and start it:</p><p><code>chmod +x LabDraw-Linux.AppImage</code></p><p><code>./LabDraw-Linux.AppImage</code></p><p>If it doesn’t start, the package <code>libfuse2</code> may be missing.</p></li>
+    <li><img src="bilder/en/start.png" width="1920" height="1200" alt="LabDraw start window with the buttons New drawing and Take the tour"><h4>Get going</h4><p>After installing the .deb file, you will find LabDraw in the applications menu.</p></li>
+  </ol></div>
+
+  <div class="warum"><h3>Why does my computer warn me?</h3>
+    <p>Apple and Microsoft only recognise programs that are signed with a verified certificate. LabDraw doesn’t have one yet. The warning means that the publisher is unknown, not that something was found. Only download LabDraw from this page. The <a href="https://github.com/siedestein/labdraw">source code</a> is open.</p>
+    <p>Some Windows 11 computers use “Smart App Control” to block unknown programs completely, without the “Run anyway” button. LabDraw can’t be installed there at the moment. Please don’t turn this protection off for it.</p></div>
+</div></section>
+
+<section class="band kann" id="funktionen"><div class="innen">
+  <h2>From the first flask to the finished picture</h2>
+  <div class="zeile"><div><h3>Start with a template</h3><p>18 ready-made setups, from distillation to flow chemistry. Drag one onto your sheet or double-click it, then change whatever you need.</p></div><div class="bildschirm"><img src="bilder/en/vorlagen.png" loading="lazy" width="1920" height="1200" alt="LabDraw with the templates open and a distillation on the canvas"></div></div>
+  <div class="zeile"><div><h3>Devices snap together</h3><p>115 devices in real sizes. Ground joints, clamps and hotplates connect by themselves when you drag them close.</p></div><div class="bildschirm"><img src="bilder/en/zeichnen.png" loading="lazy" width="1920" height="1200" alt="LabDraw with the flasks open and a reflux setup"></div></div>
+  <div class="zeile"><div><h3>Add missing devices</h3><p>Your device isn’t included? Adapt a built-in one or have an AI of your choice create it. LabDraw provides the instructions and the prompt, and shows you a preview before you add it.</p></div><div class="bildschirm"><img src="bilder/en/komponenten.png" loading="lazy" width="1920" height="1200" alt="“My components” window with the three steps for creating one with an AI and the choice of a built-in device"></div></div>
+  <div class="zeile"><div><h3>Find common mistakes</h3><p>“Check setup” tells you, for example, when a flask is heated without a stir bar. It does not replace a safety assessment.</p></div><div class="bildschirm"><img src="bilder/en/pruefen.png" loading="lazy" width="1920" height="1200" alt="LabDraw marks the flask of a Soxhlet extraction and warns about bumping"></div></div>
+  <div class="zeile"><div><h3>Export in the right size</h3><p>Say what you need the picture for: journal, thesis or presentation. LabDraw saves as PDF, SVG, EPS, TIFF, PNG or JPEG.</p></div><div class="bildschirm"><img src="bilder/en/export.png" loading="lazy" width="1920" height="1200" alt="LabDraw export window with purpose, width, font size and format"></div></div>
+</div></section>
+
+<section class="band"><div class="innen">
+  <h2>Drawn with LabDraw</h2>
+  <div class="galerie">
+    <figure><img src="bilder/en/destillation-text.svg" loading="lazy" alt="Distillation with two stands, flask in a heating mantle, condenser and receiving flask"><figcaption>Simple distillation</figcaption></figure>
+    <figure><img src="bilder/en/inert.svg" loading="lazy" alt="Three-neck flask with dropping funnel, reflux condenser, thermometer and bubbler"><figcaption>Reaction with dropping funnel under inert gas</figcaption></figure>
+    <figure><img src="bilder/en/schlenk.svg" loading="lazy" alt="Schlenk line with pump, cold trap, flask and bubbler"><figcaption>Schlenk technique</figcaption></figure>
+    <figure><img src="bilder/en/vakd.svg" loading="lazy" alt="Vacuum distillation with cold trap, pressure gauge and pump"><figcaption>Vacuum distillation</figcaption></figure>
+    <figure><img src="bilder/en/chrom.svg" loading="lazy" alt="Chromatography column with reservoir and three Erlenmeyer flasks"><figcaption>Column chromatography</figcaption></figure>
+    <figure><img src="bilder/en/rota.svg" loading="lazy" alt="Rotary evaporator with water bath"><figcaption>Rotary evaporator</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band neu" id="neu"><div class="innen">
+  <h2>Update notes</h2>
+  <p class="vor">What changed in the latest versions.</p>
+  <details open><summary>Beta 0.13.0 (coming shortly)</summary><ul><li>My components: have an AI create missing devices or adapt built-in ones. With preview, sizes and connections. In the app they are kept in their own folder.</li><li>Floor as a guide line that devices snap to. Lab jacks adjust continuously, down to the floor or to a shared bottom edge if you like.</li><li>Immersion depths adjust continuously, with “Fit to flask”.</li><li>One command adds clips to all ground joints, another removes all clips.</li><li>Four layer commands: bring to front, bring forward, send backward, send to back.</li><li>Stir bar in three shapes and colours, drying tube with an open end if you like.</li><li>Categories rearranged: 12 instead of 16.</li><li>Numbering goes setup by setup, and the device list is organised the same way.</li><li>Text on devices stays readable when mirrored or rotated.</li><li>Filling colours are named the way they look. “Colourless” is new.</li><li>Clear icons for aligning, and tags only where they make sense.</li><li>New clamps and clips are placed in front, and device names wrap cleanly.</li><li>Keyboard shortcuts also work right after dragging a slider.</li></ul></details>
+  <details><summary>Beta 0.12.1</summary><ul><li>Security: your own assemblies, the clipboard and the version history are now checked as strictly as files from others when loading.</li><li>Security: LabDraw additionally blocks injected code and access to the internet.</li><li>Damaged storage no longer blocks your assemblies.</li></ul></details>
+  <details><summary>Beta 0.12.0</summary><ul><li>Five new templates: fractional distillation, vacuum distillation, reaction with dropping funnel under inert gas, extraction and column chromatography. All others have been revised.</li><li>Clamps snap to glass and stand and move along with them.</li><li>Tubing moves with the devices and can be placed behind them.</li><li>Add devices and templates by double-clicking or dragging.</li><li>New top bar, adjustable font size, new joint cap and revised stoppers.</li></ul></details>
+  <details><summary>Beta 0.11.6</summary><ul><li>The start window shows the new distillation.</li></ul></details>
+  <details><summary>Beta 0.11.5</summary><ul><li>New device: cork ring for round-bottom flasks from 50 mL to 2 L.</li><li>The heating mantle is now also available with a stirrer, and the lab jack with a height of 160 mm.</li><li>The distillation, Soxhlet and Clevenger templates include a stir bar. In the distillation, the heating mantle stands on a lab jack and the receiving flask on a cork ring.</li></ul></details>
+  <details><summary>Beta 0.11.4</summary><ul><li>When exporting for a journal or thesis, overlapping labels move apart automatically. Your drawing itself stays unchanged.</li></ul></details>
+  <details><summary>Beta 0.11.3</summary><ul><li>Entries in the title block are no longer lost.</li><li>Double-clicking reliably labels devices and removes kinks in tubing again.</li><li>Long labels are no longer cut off at the edge in PDF and EPS.</li><li>The selection frame also picks up shapes, arrows and pictures.</li><li>Security: manipulated .labdraw files can no longer run foreign code when opened.</li></ul></details>
+  <details><summary>Beta 0.11.2</summary><ul><li>LabDraw is released under the MIT licence. You will find all licence texts under “About LabDraw”.</li><li>The safety note in “Check setup” is clearer.</li></ul></details>
+  <details><summary>Beta 0.11.0 and 0.11.1</summary><ul><li>The tour now comes in a short and a detailed version.</li><li>“Find a feature” under the question mark explains almost every feature.</li><li>Windows and Linux show keyboard shortcuts with Ctrl and Shift.</li></ul></details>
+  <p class="vor"><a href="https://github.com/siedestein/labdraw/releases">See all versions</a></p>
+</div></section>
+
+<section class="band fragen" id="fragen"><div class="innen">
+  <h2>Frequently asked questions</h2>
+  <div>
+    <details><summary>Does LabDraw cost anything?</summary><p>No. You don’t need an account either, and there are no ads.</p></details>
+    <details><summary>May I use the pictures in my work?</summary><p>Yes. You may use your drawings freely, including in theses and articles.</p></details>
+    <details><summary>Do I need internet access?</summary><p>Only for the download. After that LabDraw runs offline, and your drawings stay on your computer.</p></details>
+    <details><summary>How do I get a new version?</summary><p>Check “Update notes” on this page, download the new version and install it over the old one. Your saved .labdraw files are kept.</p></details>
+    <details><summary>How do I remove LabDraw?</summary><p>Mac: drag LabDraw from “Applications” to the Trash. Windows: Settings, “Apps”, LabDraw, “Uninstall”. Linux: remove the package <code>labdraw</code> or delete the AppImage file.</p></details>
+    <details><summary>Where do I report a bug?</summary><p>In the <a href="https://github.com/siedestein/labdraw/issues">issues section on GitHub</a>. You need a free GitHub account for that. Everything there is public, so don’t upload confidential drawings. Without an account, send an email with the subject “LabDraw” to the address in the <a href="#impressum">legal notice</a>. Please say which system you have and what you were doing.</p></details>
+  </div>
+</div></section>
+
+<section class="band recht" id="datenschutz"><div class="innen">
+  <h2>Privacy policy</h2>
+  <p><strong>Responsible</strong> for data processing is the person named in the legal notice. Please send privacy questions to the email address given there. This is a translation, the German version is authoritative.</p>
+  <p><strong>This page</strong> sets no cookies, does not count visits and loads no fonts or scripts from other providers. It is hosted on GitHub Pages, a service of GitHub (GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands, and GitHub, Inc., San Francisco, USA). When you open the page or download a file, GitHub processes technical data such as your IP address in order to deliver the page and for security reasons. The legal basis is Art. 6(1)(f) GDPR, the legitimate interest in a secure and available page. Data may be transferred to the USA. GitHub states that it is certified under the EU-U.S. Data Privacy Framework. GitHub decides how long it stores the data. For details, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+  <p><strong>The program</strong> sends no data and does not check for updates by itself. Your drawings and your own components stay on your computer. If you have an AI create a component, you yourself pass photos and texts to the provider of that AI. Its privacy rules apply.</p>
+  <p><strong>If you send an email,</strong> your address and your message are used to answer your request and to improve LabDraw. The legal basis is Art. 6(1)(f) GDPR, the legitimate interest in answering questions and fixing bugs. The mailbox is hosted by Gmail (Google Ireland Limited, Dublin). Feedback is also regularly evaluated and summarised with the AI service Claude (Anthropic Ireland, Limited, Dublin). With both providers, data may be transferred to the USA and other countries outside the EU. According to their own statements, the providers rely on adequacy decisions or standard contractual clauses of the European Commission for this. For details, see the privacy policies of <a href="https://policies.google.com/privacy?hl=en">Google</a> and <a href="https://www.anthropic.com/privacy">Anthropic</a>. If you don’t want your email to be evaluated with Claude, just say so in it. It is deleted as soon as it is no longer needed for these purposes. Please don’t send confidential data.</p>
+  <p><strong>Entries in the issues section</strong> on GitHub are public.</p>
+  <p><strong>Your rights:</strong> You can request access, rectification, erasure and restriction of processing, and you can object to the processing. You can also lodge a complaint with a data protection authority.</p>
+</div></section>
+
+<section class="band" id="impressum"><div class="innen impressum" data-nosnippet>
+  <details><summary><h2>Legal notice (Impressum)</h2></summary>
+  <p>Information according to § 18 (1) MStV (German Interstate Media Treaty)</p>
+  <p>Oskar Philipp Weber<br>Ungarnstraße 2<br>52070 Aachen</p>
+  <p>Email: oskar.p.weber@gmail.com</p>
+  <p>LabDraw is a private, non-commercial project. “Siedestein” is the provider’s pseudonym.</p>
+  </details>
+</div></section>
+</main>
+
+<footer><div class="innen"><span>© 2026 Siedestein · MIT licence</span><a href="https://github.com/siedestein/labdraw">Source code</a><a href="https://github.com/siedestein/labdraw/blob/main/LICENSE">Licence</a><a href="https://github.com/siedestein/labdraw/blob/main/LIZENZEN.txt">Included fonts</a><a href="#datenschutz">Privacy policy</a><a href="#impressum">Legal notice</a></div></footer>
+<script src="skript.js"></script>
+</body>
+</html>

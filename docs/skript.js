@@ -21,9 +21,16 @@
   zeige(os || 'mac');
 
   if (os) $(`.sys[data-os=${os}]`).classList.add('meins');
-  if (os === 'windows') { const k = $('#haupt'); k.href = $('.sys[data-os=windows] .knopf').href; k.querySelector('span').textContent = 'Für Windows herunterladen'; }
+  if (os === 'windows') { const k = $('#haupt'); k.href = $('.sys[data-os=windows] .knopf').href; k.querySelector('span').textContent = k.dataset.windows; }
   if (touch) $('#handy').hidden = false;
   $$('.sys .knopf').forEach((k) => k.addEventListener('click', () => zeige(k.closest('.sys').dataset.os)));
+
+  // Das Impressum ist zugeklappt und öffnet sich, sobald jemand auf einen Link dorthin klickt.
+  const auf = () => { $('#impressum details').open = true; };
+  const beiAdresse = () => { if (location.hash === '#impressum') { auf(); $('#impressum').scrollIntoView(); } };
+  $$('a[href="#impressum"]').forEach((a) => a.addEventListener('click', auf));
+  window.addEventListener('hashchange', beiAdresse);
+  beiAdresse();
 
   // Vorschau: Solange die Adresse des Projekts fehlt, führt kein Knopf ins Leere.
   if (document.body.dataset.vorschau) $$('a[href*="VORSCHAU"]').forEach((k) => k.addEventListener('click', (e) => {

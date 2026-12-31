@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 const bin = process.env.LABDRAW_BIN, root = path.join(import.meta.dirname, '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'labdraw-test-'));
+const kdir = process.env.LABDRAW_KOMPONENTEN = path.join(tmp, 'Komponenten');
 const extra = process.getuid?.() === 0 ? ['--no-sandbox'] : [];
 const start = async (...args) => {
   const a = await _electron.launch({ executablePath: bin || createRequire(import.meta.url)('electron'), args: [...(bin ? [] : [root]), ...extra, '--user-data-dir=' + path.join(tmp, 'profil'), ...args] });
@@ -63,6 +64,35 @@ await test('Schließen mit Änderungen: Abbrechen hält das Fenster offen', asyn
   await draw(w); await dialogs(a, { box: 1 }); await a.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close()); await w.waitForTimeout(500);
   assert.equal((await a.evaluate(() => globalThis.boxes)).length, 1); assert.equal(await w.evaluate(() => isDirty()), true);
 });
+const kf = () => fs.existsSync(kdir) ? fs.readdirSync(kdir).sort() : [];
+const lib = () => w.evaluate(() => kLib().map(s => s.title).sort());
+await test('Komponenten: Speichern legt den Ordner und eine Datei je Komponente an', async () => {
+  await closeAll(w); assert.deepEqual(kf(), []);
+  await w.evaluate(async () => { for (const b of KBSP) await kSave({ ...compCheck(b).c, id: newKid() }); });
+  assert.deepEqual(kf(), ['Vorratsflasche mit Schliff.labdraw', 'pH-Messgerät.labdraw'].sort()); assert.equal((await lib()).length, 2);
+  assert.equal(await w.evaluate(() => localStorage.getItem('labdraw.komponenten')), null);
+});
+await test('Komponenten: von Hand hineingelegte Datei erscheint, kaputte und Verknüpfungen werden übergangen', async () => {
+  const o = JSON.parse(fs.readFileSync(path.join(kdir, kf()[0]))); o.name = 'Von Hand'; delete o.id; delete o.name_en;
+  fs.writeFileSync(path.join(kdir, 'neu.labdraw'), JSON.stringify(o)); fs.writeFileSync(path.join(kdir, 'kaputt.labdraw'), '{'); fs.writeFileSync(path.join(kdir, 'boese.labdraw'), JSON.stringify({ ...o, name: { toString: 1 }, formen: [{ art: 'kreis', x: 0, y: 0, r: 5, fuellung: ['#a9d3f5'] }] })); fs.writeFileSync(path.join(kdir, 'notiz.txt'), 'x'); fs.symlinkSync('/etc/hostname', path.join(kdir, 'link.labdraw'));
+  await w.evaluate(() => kFolder()); assert.ok((await lib()).includes('Von Hand')); assert.equal((await lib()).length, 3); assert.equal(await w.evaluate(() => kBad), 2);
+  assert.match(JSON.parse(fs.readFileSync(path.join(kdir, 'neu.labdraw'))).id, /^u_/);
+});
+await test('Komponenten: Umbenennen schreibt dieselbe Datei, gleicher Name bekommt eine eigene', async () => {
+  const n = kf().length; await w.evaluate(async () => { const s = kLib().find(s => s.title === 'Von Hand'); await kSave({ ...s.own, name: 'Umbenannt' }); }); assert.equal(kf().length, n);
+  await w.evaluate(async () => { const s = kLib().find(s => s.title === 'pH-Messgerät'); await kSave({ ...s.own, id: newKid() }); }); assert.ok(kf().includes('pH-Messgerät (2).labdraw'));
+});
+await test('Komponenten: Pfade außerhalb des Ordners sind gesperrt', async () => {
+  for (const f of ['../x.labdraw', '/etc/passwd', '..\\x.labdraw', '.versteckt.labdraw', 'x.txt', '', null, {}]) assert.equal(await w.evaluate(f => labdrawKomp.remove(f).then(() => 'offen', () => 'zu'), f), 'zu');
+  const n = await w.evaluate(() => labdrawKomp.write('../böse.labdraw', '../../raus', '{}')); assert.equal(path.dirname(fs.realpathSync(path.join(kdir, n))), fs.realpathSync(kdir)); fs.rmSync(path.join(kdir, n));
+  assert.ok(!fs.existsSync(path.join(tmp, 'böse.labdraw')) && !fs.existsSync(path.join(tmp, 'raus.labdraw')));
+});
+await test('Komponenten: Löschen entfernt die Datei, Doppelklick auf eine Komponente zeigt die Vorschau', async () => {
+  const p = path.join(tmp, 'fremd.labdraw'); fs.copyFileSync(path.join(kdir, 'pH-Messgerät (2).labdraw'), p);
+  await w.evaluate(async () => { window.uiConfirm = async () => true; }); await w.evaluate(async () => { const s = Object.values(ST).find(s => s.own && KFILE[s.id] === 'pH-Messgerät (2).labdraw'); await labdrawKomp.remove(KFILE[s.id]); s.lib = false; delete KFILE[s.id]; });
+  assert.ok(!kf().includes('pH-Messgerät (2).labdraw'));
+  await a.evaluate(({ app }, p) => { app.emit('second-instance', {}, ['labdraw', p], '/'); }, p); await w.waitForFunction(() => document.getElementById('kedit').open); await closeAll(w);
+});
 const nItems = await count(w);
 await test('Keine Skriptfehler', async () => assert.deepEqual(w.errs, []));
 await test('Schließen mit „Speichern“ sichert und beendet', async () => {
@@ -73,6 +103,7 @@ await test('Schließen mit „Speichern“ sichert und beendet', async () => {
 await test('Start per Doppelklick öffnet die Zeichnung und schließt den Startbildschirm', async () => {
   await w.waitForFunction(() => docName.startsWith('Destillation')); assert.ok(await count(w) > 0); assert.equal(await w.evaluate(() => !!document.querySelector('dialog[open]')), false);
 });
+await test('Komponenten sind nach dem Neustart wieder da', async () => { await w.waitForFunction(() => kLib().length === 3); });
 await test('Letzte Sitzung bleibt nach Neustart erhalten', async () => assert.ok(await w.evaluate(() => JSON.parse(localStorage.getItem('labdraw.versions')).length > 0)));
 if (process.env.SHOT) await w.screenshot({ path: process.env.SHOT });
 await test('Schließen ohne Änderungen fragt nicht', async () => { await dialogs(a, { box: 1 }); const end = a.waitForEvent('close'); a.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0].close(); }).catch(() => {}); await end; });

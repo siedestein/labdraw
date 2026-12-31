@@ -6,12 +6,15 @@ Kostenloses Programm zum maßstabsgetreuen Zeichnen von Laboraufbauten, für mac
 
 **➜ [LabDraw herunterladen](https://siedestein.github.io/labdraw/)** mit bebilderter Anleitung für die Installation
 
+*LabDraw is a free program for drawing lab setups to scale, in English and German. [Download and instructions in English](https://siedestein.github.io/labdraw/en.html)*
+
 ![LabDraw mit einem Rückflussaufbau](docs/bilder/zeichnen.png)
 
 ## Was LabDraw kann
 
 - 115 Geräte in echten Größen, die an Schliffen, Klemmen und Heizplatten von selbst einrasten
 - 18 fertige Vorlagen, zum Beispiel Destillation, Rückfluss, Säulenchromatographie und Schlenk-Technik
+- Eigene Komponenten: eingebaute Geräte anpassen oder fehlende von einer KI erstellen lassen
 - „Aufbau prüfen“ weist auf typische Fehler hin, ersetzt aber keine Sicherheitsbeurteilung
 - Export als PDF, SVG, EPS, TIFF, PNG und JPEG, passend für Zeitschrift, Abschlussarbeit oder Präsentation
 - Deutsch und Englisch, läuft ohne Internet und ohne Anmeldung

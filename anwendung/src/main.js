@@ -34,7 +34,49 @@ async function writeSafe(p, data) {       // erst daneben schreiben, dann ersetz
 }
 const fromApp = e => { if (!e.senderFrame || !e.senderFrame.url.startsWith(HOST)) throw new Error('Unzulässiger Aufruf'); };
 
+/* ---------- Eigene Komponenten: ein Ordner im Benutzerverzeichnis, eine Datei je Komponente ----------
+   Bewusst nicht unter „Dokumente“: Dort fragt macOS beim Start nach einer Freigabe. Der Ordner entsteht erst, wenn er gebraucht wird.
+   Die Oberfläche nennt nur Dateinamen, nie Pfade. Verknüpfungen und sehr große Dateien werden übergangen. */
+const kDir = () => process.env.LABDRAW_KOMPONENTEN || path.join(app.getPath('home'), 'LabDraw-Komponenten');
+const kName = n => typeof n === 'string' && n.length < 140 && /\.labdraw$/i.test(n) && !/^\.|[\\/:*?"<>|\0-\x1f]/.test(n);
+const kPath = n => { if (!kName(n)) throw new Error('Unzulässiger Dateiname'); return path.join(kDir(), n); };
+const isFile = async p => { try { return (await fs.promises.lstat(p)).isFile(); } catch { return false; } };
+async function kList() {
+  let names = [];
+  try { names = (await fs.promises.readdir(kDir())).filter(kName).sort().slice(0, 500); } catch { return []; }
+  const out = [];
+  for (const n of names) {
+    try {
+      const s = await fs.promises.lstat(kPath(n));
+      if (s.isFile()) out.push({ file: n, text: s.size < 2e6 ? await fs.promises.readFile(kPath(n), 'utf8') : '' });
+    } catch { /* nicht lesbar: übergehen */ }
+  }
+  return out;
+}
+async function kWrite(file, name, text) {
+  if (typeof text !== 'string' || text.length > 2e6) throw new Error('Datei zu groß');
+  await fs.promises.mkdir(kDir(), { recursive: true });
+  if (file && kName(file) && await isFile(kPath(file))) { await writeSafe(kPath(file), text); return file; }
+  let b = String(name).replace(/[\\/:*?"<>|\0-\x1f]/g, ' ').replace(/\s+/g, ' ').replace(/^[. ]+|[. ]+$/g, '').slice(0, 80).trim() || 'Komponente';
+  if (/^(con|prn|aux|nul|com\d|lpt\d)$/i.test(b)) b += ' 1';
+  for (let i = 1; i < 1000; i++) {
+    const n = (i > 1 ? `${b} (${i})` : b) + '.labdraw';
+    try { await fs.promises.writeFile(kPath(n), text, { flag: 'wx' }); return n; } catch (e) { if (e.code !== 'EEXIST') throw e; }
+  }
+  throw new Error('Kein freier Dateiname');
+}
+async function kRemove(file) {
+  const p = kPath(file);
+  if (!await isFile(p)) return;
+  try { await shell.trashItem(p); } catch { await fs.promises.rm(p); }   // möglichst in den Papierkorb
+}
+async function kOpenDir() { await fs.promises.mkdir(kDir(), { recursive: true }); return shell.openPath(kDir()); }
+
 function registerIpc() {
+  ipcMain.handle('komp-list', e => { fromApp(e); return kList(); });
+  ipcMain.handle('komp-write', (e, f, n, t) => { fromApp(e); return kWrite(f, n, t); });
+  ipcMain.handle('komp-remove', (e, f) => { fromApp(e); return kRemove(f); });
+  ipcMain.handle('komp-dir', e => { fromApp(e); return kOpenDir(); });
   ipcMain.handle('pick-save', async (e, o) => {
     fromApp(e);
     const ext = o.filters[0]?.extensions[0];
@@ -146,7 +188,8 @@ function buildMenu() {
     { label: 'LabDraw', submenu: [{ role: 'about', label: T('Über LabDraw', 'About LabDraw') }, { type: 'separator' }, { role: 'hide', label: T('LabDraw ausblenden', 'Hide LabDraw') }, { role: 'hideOthers', label: T('Andere ausblenden', 'Hide Others') }, { role: 'unhide', label: T('Alle einblenden', 'Show All') }, { type: 'separator' }, { role: 'quit', label: T('LabDraw beenden', 'Quit LabDraw') }] },
     { label: T('Ablage', 'File'), submenu: [cmd(T('Neue Zeichnung', 'New drawing'), 'Cmd+N', 'new'), cmd(T('Öffnen …', 'Open…'), 'Cmd+O', 'open'),
       { role: 'recentDocuments', label: T('Benutzte Dokumente', 'Open Recent'), submenu: [{ role: 'clearRecentDocuments', label: T('Einträge löschen', 'Clear Menu') }] }, { type: 'separator' },
-      cmd(T('Speichern', 'Save'), 'Cmd+S', 'save'), cmd(T('Speichern unter …', 'Save As…'), 'Shift+Cmd+S', 'saveAs'), cmd(T('Exportieren …', 'Export…'), 'Cmd+E', 'export'), { type: 'separator' }, { role: 'close', label: T('Fenster schließen', 'Close Window') }] },
+      cmd(T('Speichern', 'Save'), 'Cmd+S', 'save'), cmd(T('Speichern unter …', 'Save As…'), 'Shift+Cmd+S', 'saveAs'), cmd(T('Exportieren …', 'Export…'), 'Cmd+E', 'export'), { type: 'separator' },
+      cmd(T('Eigene Komponenten …', 'My Components…'), undefined, 'komp'), { label: T('Komponenten-Ordner öffnen', 'Open Components Folder'), click: () => kOpenDir().catch(() => {}) }, { type: 'separator' }, { role: 'close', label: T('Fenster schließen', 'Close Window') }] },
     { label: T('Bearbeiten', 'Edit'), submenu: [{ role: 'undo', label: T('Widerrufen', 'Undo') }, { role: 'redo', label: T('Wiederholen', 'Redo') }, { type: 'separator' }, { role: 'cut', label: T('Ausschneiden', 'Cut') }, { role: 'copy', label: T('Kopieren', 'Copy') }, { role: 'paste', label: T('Einsetzen', 'Paste') }, { role: 'selectAll', label: T('Alles auswählen', 'Select All') }] },
     { role: 'windowMenu', label: T('Fenster', 'Window'), submenu: [{ role: 'minimize', label: T('Im Dock ablegen', 'Minimize') }, { role: 'zoom', label: T('Zoomen', 'Zoom') }, { role: 'togglefullscreen', label: T('Vollbild', 'Full Screen') }] }
   ]));

@@ -8,7 +8,13 @@
 <meta name="description" content="LabDraw ist ein kostenloses Programm zum Zeichnen von Laboraufbauten. Für macOS, Windows und Linux, mit Schritt-für-Schritt-Anleitung.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="bilder/symbol.png">
+<link rel="alternate" hreflang="de" href="https://siedestein.github.io/labdraw/?de">
+<link rel="alternate" hreflang="en" href="https://siedestein.github.io/labdraw/en.html">
 <link rel="stylesheet" href="stil.css">
+<script>
+// Andere Systemsprache: englische Seite zeigen. Wer oben „Deutsch“ wählt (?de), bleibt hier. Es wird nichts gespeichert.
+if (!/[?&]de\b/.test(location.search) && !/^de\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || 'de')) location.replace('en.html' + location.hash);
+</script>
 </head>
 <body>
 
@@ -16,13 +22,14 @@
   <nav aria-label="Hauptmenü">
     <a class="marke" href="#start"><img src="bilder/symbol.png" alt="" width="256" height="256"><img src="bilder/schriftzug.svg" alt="LabDraw"></a>
     <a href="#download">Download</a><a href="#installieren">Installieren</a><a href="#funktionen">Funktionen</a><a href="#neu">Update Notes</a><a href="#fragen">Fragen</a>
+    <span class="sprache" role="group" aria-label="Sprache"><b aria-current="true">Deutsch</b><a href="en.html" lang="en" hreflang="en">English</a></span>
   </nav>
   <div class="held" id="start">
     <div class="text">
       <h1>Zeichne deinen Laboraufbau maßstabsgetreu</h1>
       <p>LabDraw setzt Kolben, Kühler und Stative für dich zusammen. Für Protokoll, Abschlussarbeit und Vortrag, kostenlos und ohne Anmeldung.</p>
       <div class="los">
-        <a class="knopf" id="haupt" href="#download"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11M5 9l5 5 5-5M3 18h14"/></svg><span>LabDraw herunterladen</span></a>
+        <a class="knopf" id="haupt" data-windows="Für Windows herunterladen" href="#download"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11M5 9l5 5 5-5M3 18h14"/></svg><span>LabDraw herunterladen</span></a>
         <a href="#installieren">So wird es installiert</a>
       </div>
       <p class="klein">Beta 0.12.1 für macOS, Windows und Linux</p>
@@ -95,6 +102,7 @@
   <h2>Vom ersten Kolben bis zum fertigen Bild</h2>
   <div class="zeile"><div><h3>Mit einer Vorlage anfangen</h3><p>18 fertige Aufbauten, von der Destillation bis zur Durchflusschemie. Zieh einen auf dein Blatt oder doppelklicke darauf, danach änderst du, was du brauchst.</p></div><div class="bildschirm"><img src="bilder/vorlagen.png" loading="lazy" width="1920" height="1200" alt="LabDraw mit geöffneten Vorlagen und einer Destillation auf der Zeichenfläche"></div></div>
   <div class="zeile"><div><h3>Geräte rasten ein</h3><p>115 Geräte in echten Größen. Schliffe, Klemmen und Heizplatten finden von selbst zusammen, wenn du sie in die Nähe ziehst.</p></div><div class="bildschirm"><img src="bilder/zeichnen.png" loading="lazy" width="1920" height="1200" alt="LabDraw mit geöffneter Kolben-Auswahl und einem Rückflussaufbau"></div></div>
+  <div class="zeile"><div><h3>Fehlende Geräte ergänzen</h3><p>Dein Gerät ist nicht dabei? Pass ein eingebautes an oder lass dir eins von einer KI deiner Wahl erstellen. LabDraw liefert Anleitung und Prompt dafür und zeigt dir vor dem Einfügen eine Vorschau.</p></div><div class="bildschirm"><img src="bilder/komponenten.png" loading="lazy" width="1920" height="1200" alt="Fenster „Eigene Komponenten“ mit den drei Schritten zum Erstellen mit einer KI und der Auswahl eines eingebauten Geräts"></div></div>
   <div class="zeile"><div><h3>Typische Fehler finden</h3><p>„Aufbau prüfen“ zeigt zum Beispiel, wenn ein Kolben ohne Rührfisch beheizt wird. Eine Sicherheitsbeurteilung ersetzt das nicht.</p></div><div class="bildschirm"><img src="bilder/pruefen.png" loading="lazy" width="1920" height="1200" alt="LabDraw markiert an einer Soxhlet-Extraktion den Kolben und warnt vor Siedeverzug"></div></div>
   <div class="zeile"><div><h3>In der passenden Größe exportieren</h3><p>Sag, wofür du das Bild brauchst: Zeitschrift, Abschlussarbeit oder Präsentation. LabDraw speichert als PDF, SVG, EPS, TIFF, PNG oder JPEG.</p></div><div class="bildschirm"><img src="bilder/export.png" loading="lazy" width="1920" height="1200" alt="Export-Fenster von LabDraw mit Auswahl von Zweck, Breite, Schriftgröße und Format"></div></div>
 </div></section>
@@ -114,8 +122,9 @@
 <section class="band neu" id="neu"><div class="innen">
   <h2>Update Notes</h2>
   <p class="vor">Was sich in den letzten Fassungen geändert hat.</p>
-  <details open><summary>Beta 0.12.1</summary><ul><li>Sicherheit: Eigene Baugruppen, Zwischenablage und Versionsverlauf werden beim Laden so streng geprüft wie fremde Dateien.</li><li>Sicherheit: LabDraw sperrt eingeschleusten Code und Zugriffe auf das Internet zusätzlich.</li><li>Ein beschädigter Speicher blockiert deine Baugruppen nicht mehr.</li></ul></details>
-  <details open><summary>Beta 0.12.0</summary><ul><li>Fünf neue Vorlagen: fraktionierte Destillation, Vakuumdestillation, Reaktion mit Tropftrichter unter Schutzgas, Extraktion und Säulenchromatographie. Alle anderen sind überarbeitet.</li><li>Klemmen rasten an Glas und Stativ ein und wandern beim Verschieben mit.</li><li>Schläuche bewegen sich mit den Geräten und lassen sich dahinter legen.</li><li>Geräte und Vorlagen fügst du per Doppelklick oder durch Ziehen ein.</li><li>Neue obere Leiste, einstellbare Schriftgröße, neue Schliffkappe und überarbeitete Stopfen.</li></ul></details>
+  <details open><summary>Beta 0.13.0 (erscheint in Kürze)</summary><ul><li>Eigene Komponenten: Fehlende Geräte lässt du von einer KI erstellen, oder du passt eingebaute an. Mit Vorschau, Größen und Anschlüssen. In der Anwendung liegen sie in einem eigenen Ordner.</li><li>Boden als Hilfslinie, auf der Geräte einrasten. Laborboys sind stufenlos verstellbar, auf Wunsch bis zum Boden oder mit gemeinsamer Unterkante.</li><li>Eintauchtiefen stufenlos einstellbar, mit „An Kolben anpassen“.</li><li>Ein Befehl versieht alle Schliffe mit Klemmen, ein zweiter entfernt alle Klemmen.</li><li>Vier Befehle für die Ebenen: ganz nach vorn, eins nach vorn, eins nach hinten, ganz nach hinten.</li><li>Rührfisch in drei Formen und Farben, Trockenrohr auf Wunsch mit offenem Ende.</li><li>Kategorien neu geordnet: 12 statt 16.</li><li>Die Nummerierung läuft Aufbau für Aufbau, die Geräteliste ist danach gegliedert.</li><li>Schrift auf Geräten bleibt gespiegelt und gedreht lesbar.</li><li>Farben der Füllung heißen so, wie sie aussehen. „farblos“ ist neu.</li><li>Klare Symbole zum Ausrichten, Etiketten nur noch dort, wo sie sinnvoll sind.</li><li>Klemmen liegen beim Einfügen vorn, und Gerätenamen brechen sauber um.</li><li>Tastenkürzel wirken auch direkt nach dem Ziehen eines Schiebereglers.</li></ul></details>
+  <details><summary>Beta 0.12.1</summary><ul><li>Sicherheit: Eigene Baugruppen, Zwischenablage und Versionsverlauf werden beim Laden so streng geprüft wie fremde Dateien.</li><li>Sicherheit: LabDraw sperrt eingeschleusten Code und Zugriffe auf das Internet zusätzlich.</li><li>Ein beschädigter Speicher blockiert deine Baugruppen nicht mehr.</li></ul></details>
+  <details><summary>Beta 0.12.0</summary><ul><li>Fünf neue Vorlagen: fraktionierte Destillation, Vakuumdestillation, Reaktion mit Tropftrichter unter Schutzgas, Extraktion und Säulenchromatographie. Alle anderen sind überarbeitet.</li><li>Klemmen rasten an Glas und Stativ ein und wandern beim Verschieben mit.</li><li>Schläuche bewegen sich mit den Geräten und lassen sich dahinter legen.</li><li>Geräte und Vorlagen fügst du per Doppelklick oder durch Ziehen ein.</li><li>Neue obere Leiste, einstellbare Schriftgröße, neue Schliffkappe und überarbeitete Stopfen.</li></ul></details>
   <details><summary>Beta 0.11.6</summary><ul><li>Das Startfenster zeigt die neue Destillation.</li></ul></details>
   <details><summary>Beta 0.11.5</summary><ul><li>Neues Gerät: Korkring für Rundkolben von 50 mL bis 2 L.</li><li>Den Heizpilz gibt es jetzt auch mit Rührer, die Hebebühne auch mit 160 mm Höhe.</li><li>Die Vorlagen Destillation, Soxhlet und Clevenger enthalten einen Rührfisch. In der Destillation steht der Heizpilz auf einer Hebebühne und der Auffangkolben auf einem Korkring.</li></ul></details>
   <details><summary>Beta 0.11.4</summary><ul><li>Beim Export für Zeitschrift und Abschlussarbeit rücken überlappende Beschriftungen automatisch auseinander. Deine Zeichnung bleibt dabei unverändert.</li></ul></details>
@@ -141,18 +150,19 @@
   <h2>Datenschutz</h2>
   <p><strong>Verantwortlich</strong> ist die im Impressum genannte Person. Fragen zum Datenschutz gehen an die dort genannte E-Mail-Adresse.</p>
   <p><strong>Diese Seite</strong> setzt keine Cookies, zählt keine Besuche und lädt keine Schriften oder Skripte von anderen Anbietern nach. Sie liegt bei GitHub Pages, einem Dienst von GitHub (GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande, und GitHub, Inc., San Francisco, USA). Beim Aufruf und beim Download verarbeitet GitHub technische Daten wie deine IP-Adresse, um die Seite auszuliefern und aus Sicherheitsgründen. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO, das berechtigte Interesse an einer sicheren und erreichbaren Seite. Dabei können Daten in die USA gelangen. GitHub gibt an, nach dem EU-U.S. Data Privacy Framework zertifiziert zu sein. Wie lange GitHub die Daten speichert, legt GitHub fest. Näheres steht in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
-  <p><strong>Das Programm</strong> sendet keine Daten und fragt nicht selbst nach Updates. Deine Zeichnungen bleiben auf deinem Rechner.</p>
+  <p><strong>Das Programm</strong> sendet keine Daten und fragt nicht selbst nach Updates. Deine Zeichnungen und eigenen Komponenten bleiben auf deinem Rechner. Lässt du eine Komponente von einer KI erstellen, gibst du Fotos und Texte selbst an den Anbieter dieser KI. Dafür gelten dessen Datenschutzregeln.</p>
   <p><strong>Wenn du eine E-Mail schreibst,</strong> werden deine Adresse und deine Nachricht verwendet, um dein Anliegen zu beantworten und LabDraw zu verbessern. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO, das berechtigte Interesse, Fragen zu beantworten und Fehler zu beheben. Das Postfach liegt bei Gmail (Google Ireland Limited, Dublin). Rückmeldungen werden außerdem regelmäßig mit dem KI-Dienst Claude (Anthropic Ireland, Limited, Dublin) ausgewertet und zusammengefasst. Bei beiden Anbietern können Daten in die USA und andere Länder außerhalb der EU gelangen. Die Anbieter stützen sich dafür nach eigenen Angaben auf Angemessenheitsbeschlüsse oder Standardvertragsklauseln der EU-Kommission. Näheres steht in den Datenschutzerklärungen von <a href="https://policies.google.com/privacy?hl=de">Google</a> und <a href="https://www.anthropic.com/privacy">Anthropic</a>. Möchtest du nicht, dass deine E-Mail mit Claude ausgewertet wird, schreib das einfach dazu. Gelöscht wird sie, sobald sie für diese Zwecke nicht mehr gebraucht wird. Schick bitte keine vertraulichen Daten.</p>
   <p><strong>Einträge im Fehlerbereich</strong> auf GitHub sind öffentlich.</p>
   <p><strong>Deine Rechte:</strong> Du kannst Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung verlangen und der Verarbeitung widersprechen. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
 </div></section>
 
-<section class="band" id="impressum"><div class="innen impressum">
-  <h2>Impressum</h2>
+<section class="band" id="impressum"><div class="innen impressum" data-nosnippet>
+  <details><summary><h2>Impressum</h2></summary>
   <p>Angaben nach § 18 Abs. 1 MStV</p>
   <p>Oskar Philipp Weber<br>Ungarnstraße 2<br>52070 Aachen</p>
   <p>E-Mail: oskar.p.weber@gmail.com</p>
   <p>LabDraw ist ein privates, nicht kommerzielles Projekt. „Siedestein“ ist das Pseudonym des Anbieters.</p>
+  </details>
 </div></section>
 </main>
 
